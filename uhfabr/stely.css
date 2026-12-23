@@ -1,0 +1,46 @@
+     { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #512b3b;
+            background: #fff5f8;
+            font-family: "Segoe UI", sans-serif;
+        }
+        table {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            table-layout: fixed;
+            border-collapse: collapse;
+            background: #fff;
+            font-family: "Trebuchet MS", sans-serif;
+        }
+        caption {
+            padding: 0 0 18px;
+            color: #9b315c;
+            font-size: 30px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+        th, td { border: 1px solid #dfa9bd; text-align: left; }
+        th {
+            padding: 12px 8px;
+            color: #fff;
+            background: #d76a95;
+            font-size: 14px;
+        }
+        th.month-heading { text-align: center; font-size: 18px; }
+        thead tr:last-child th:nth-child(6),
+        thead tr:last-child th:nth-child(7) { background: #ad325f; }
+        td { height: 76px; padding: 10px; vertical-align: top; font-size: 15px; }
+        td:empty { background: #fffafd; }
+        tbody td:nth-child(6), tbody td:nth-child(7) {
+            color: #a51e4b;
+            background: #ffe2ed;
+        }
+        @media (max-width: 600px) {
+            body { padding: 24px 10px; }
+            caption { font-size: 24px; }
+            th { padding: 9px 2px; font-size: 12px; }
+            td { height: 68px; padding: 7px 4px; }
