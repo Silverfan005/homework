@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>График</title>
+    <link rel="stylesheet" href="stely.css">
+</head>
+<body>
+    <table>
+    <caption>Календарь месяца</caption>
+    <thead>
+        <tr>
+            <th class="month-heading" colspan="6">График месяца</th>
+            <th aria-hidden="true"></th>
+        </tr>
+        <tr>
+            <th scope="col">Пн</th><th scope="col">Вт</th><th scope="col">Ср</th>
+            <th scope="col">Чт</th><th scope="col">Пт</th><th scope="col">Сб</th><th scope="col">Вс</th>
+        </tr>
+    </thead>
+    <tbody id="calendar-body"></tbody>
+    </table>
+    <script>
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = today.getMonth();
+        document.querySelector("caption").textContent = new Intl.DateTimeFormat("ru-RU", {
+            month: "long", year: "numeric"
+        }).format(today);
+
+        const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const calendarBody = document.getElementById("calendar-body");
+        let day = 1;
+
+        for (let week = 0; week < 5; week++) {
+            const row = document.createElement("tr");
+            for (let weekday = 0; weekday < 7; weekday++) {
+                const cell = document.createElement("td");
+                if ((day > 1 || weekday >= firstWeekday) && day <= daysInMonth) {
+                    cell.textContent = day++;
+                }
+                row.appendChild(cell);
+            }
+            calendarBody.appendChild(row);
+        }
+    </script>
+</body>
+</html>
